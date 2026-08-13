@@ -1034,7 +1034,9 @@ def epikoinonia():
 </section>
 
 <section class="cb-section--tight" style="padding-bottom:0">
+<div class="cb-mapsection">
 <h2 class="cb-h2" style="text-align:center">Πού θα μας βρείτε</h2>
+</div>
 <div style="margin-top:2rem">
 <iframe class="cb-map" src="{maps_embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
  title="Χάρτης: {STREET}, {CITY}"></iframe>

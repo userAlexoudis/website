@@ -205,7 +205,7 @@ def faq_block(pairs):
     out = []
     for q, a in pairs:
         out.append(
-            '<div class="border-b border-dark-olive/10 py-8">'
+            '<div class="cb-faq border-b border-dark-olive/10 py-8">'
             '<button class="w-full flex justify-between items-center text-left focus:outline-none group">'
             '<h3 class="font-serif text-2xl md:text-3xl text-dark-olive group-hover:text-olive-green transition-colors pr-8">'
             + q + '</h3>'
@@ -219,19 +219,19 @@ def faq_block(pairs):
 
 
 def hours_table():
+    """Κάθε χρονικό διάστημα μπαίνει σε δικό του span: μένει αδιάσπαστο, αλλά
+    τα διαστήματα μεταξύ τους αναδιπλώνονται ελεύθερα σε στενές οθόνες."""
+    R = '<span class="cb-hours__r">%s</span>'
+    HOME = R + '<span class="cb-hours__tag">κατ\' οίκον</span>'
     rows = [
-        ("Δευτέρα",   "08:30 – 13:30 &nbsp;·&nbsp; 17:30 – 20:00", ""),
-        ("Τρίτη",     "08:30 – 13:30 &nbsp;·&nbsp; 17:30 – 20:00", ""),
-        ("Τετάρτη",   "08:30 – 13:30", "· 17:00 – 20:00 κατ' οίκον"),
-        ("Πέμπτη",    "08:30 – 13:30 &nbsp;·&nbsp; 17:30 – 20:00", ""),
-        ("Παρασκευή", "08:30 – 13:30", "· 17:00 – 20:00 κατ' οίκον"),
-        ("Σάββατο &amp; Κυριακή", "Κλειστά", ""),
+        ("Δευτέρα",   (R % "08:30 – 13:30") + (R % "17:30 – 20:00")),
+        ("Τρίτη",     (R % "08:30 – 13:30") + (R % "17:30 – 20:00")),
+        ("Τετάρτη",   (R % "08:30 – 13:30") + (HOME % "17:00 – 20:00")),
+        ("Πέμπτη",    (R % "08:30 – 13:30") + (R % "17:30 – 20:00")),
+        ("Παρασκευή", (R % "08:30 – 13:30") + (HOME % "17:00 – 20:00")),
+        ("Σάββατο &amp; Κυριακή", '<span class="cb-hours__closed">Κλειστά</span>'),
     ]
-    body = "".join(
-        "<tr><th>%s</th><td>%s%s</td></tr>" %
-        (d, h, (' <span class="cb-hours__note">%s</span>' % n) if n else "")
-        for d, h, n in rows
-    )
+    body = "".join("<tr><th>%s</th><td>%s</td></tr>" % (d, h) for d, h in rows)
     return '<table class="cb-hours"><tbody>%s</tbody></table>' % body
 
 

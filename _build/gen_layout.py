@@ -238,8 +238,20 @@ NEW_CSS = r"""
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--color-stone-white); }
-img { max-width: 100%; height: auto; }
+
+/* Δίχτυ ασφαλείας για οριζόντια κύλιση στο κινητό.
+   Χρησιμοποιούμε clip και ΟΧΙ hidden: το hidden δημιουργεί scroll container
+   και θα ακύρωνε το position:sticky σε header και πλευρική στήλη. */
+body { background: var(--color-stone-white); overflow-x: clip; }
+img, svg, iframe, video { max-width: 100%; }
+img { height: auto; }
+/* Τα παιδιά grid/flex έχουν min-width:auto και αρνούνται να συρρικνωθούν κάτω
+   από το περιεχόμενό τους — η κλασική αιτία οριζόντιας κύλισης. */
+.cb-grid-2 > *, .cb-cards > *, .cb-footer__grid > *, .cb-pub > *,
+.cb-facts li > *, .cb-cta-band__in > *, .cb-contact-card__row > * { min-width: 0; }
+
+/* Μακριές συμβολοσειρές χωρίς κενά (email, διευθύνσεις) */
+.cb-contact-card a, .cb-footer__list a, .cb-prose a { overflow-wrap: anywhere; }
 
 .cb-skip { position: absolute; left: -9999px; top: 0; z-index: 10000; background: var(--cb-ink);
   color: #fff; padding: .75rem 1.25rem; font-size: .8rem; }
@@ -529,4 +541,65 @@ img { max-width: 100%; height: auto; }
 .cb-section--dark .cb-stat b { color: var(--cb-blue-soft); }
 .cb-section--dark .cb-stat span { color: rgba(242,247,251,.6); }
 .cb-map { border: 0; width: 100%; height: 380px; display: block; filter: grayscale(.25); }
+
+/* ==================== διορθώσεις για κινητά ==================== */
+
+/* Πίνακας ωραρίου: κάθε ώρα αδιάσπαστη, τα διαστήματα αναδιπλώνονται.
+   Οι κανόνες nowrap του base.css ακυρώνονται εδώ. */
+.cb-hours { table-layout: auto; }
+.cb-hours th { white-space: normal; }
+.cb-hours__r { display: inline-block; white-space: nowrap; }
+.cb-hours__r + .cb-hours__r::before { content: "·"; margin: 0 .45rem 0 .3rem; opacity: .45; }
+.cb-hours__tag { display: inline-block; margin-left: .4rem; color: var(--cb-blue); font-size: .85em; }
+.cb-hours__closed { opacity: .65; }
+@media (max-width: 600px) {
+  .cb-hours, .cb-hours tbody, .cb-hours tr, .cb-hours th, .cb-hours td { display: block; width: 100%; }
+  .cb-hours tr { padding: .5rem 0; border-bottom: 1px solid rgba(12,44,72,.08); }
+  .cb-hours tr:last-child { border-bottom: 0; padding-bottom: 0; }
+  .cb-hours th { padding: 0 0 .2rem; font-size: .64rem; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--cb-blue); }
+  .cb-hours td { padding: 0; }
+  .cb-hours__tag { margin-left: 0; display: block; }
+}
+
+/* Κουμπιά: λιγότερο padding και letter-spacing ώστε να χωρούν οι μακριές ετικέτες */
+.cb-btn { max-width: 100%; }
+@media (max-width: 480px) {
+  .cb-btn { padding: .95rem 1.15rem; letter-spacing: .12em; font-size: .66rem; gap: .5rem; }
+  .cb-btn--sm { padding: .65rem .9rem; }
+}
+
+/* Επικεφαλίδες: το κάτω όριο του clamp ήταν πολύ μεγάλο για οθόνες 360-390px */
+.cb-hero__h1 { font-size: clamp(2rem, 7.4vw, 4.5rem); }
+.cb-page-hero__h1 { font-size: clamp(1.85rem, 6.4vw, 3.6rem); }
+.cb-h2 { font-size: clamp(1.6rem, 4.6vw, 2.9rem); }
+
+/* Η μπάρα κορυφής στριμώχνεται σε πολύ στενές οθόνες */
+@media (max-width: 420px) {
+  .cb-topbar__item:not(.cb-topbar__item--tel) { display: none; }
+  .cb-topbar__in { justify-content: center; }
+}
+
+/* Το λογότυπο δεν πρέπει να σπρώχνει το burger εκτός οθόνης */
+@media (max-width: 380px) {
+  .cb-logo__txt strong { font-size: 1rem; }
+  .cb-logo__txt em { font-size: .55rem; letter-spacing: .16em; }
+}
+
+/* Ενότητα χάρτη: το περιεχόμενο χρειάζεται τα ίδια περιθώρια με τις υπόλοιπες */
+.cb-mapsection { padding-inline: 1.5rem; }
+@media (min-width: 768px) { .cb-mapsection { padding-inline: 3rem; } }
+
+/* Οι μεγάλες ιατρικές λέξεις («υπερηχοκαρδιογράφημα», 21 χαρακτήρες) δεν
+   χωρούν σε οθόνη 320px και έσπρωχναν τη σελίδα οριζόντια. Το break-word
+   σπάει μόνο όταν η λέξη πραγματικά δεν χωράει. */
+body { overflow-wrap: break-word; }
+
+/* Ερωτήσεις FAQ: ο τίτλος μοιράζεται τη γραμμή με το στρογγυλό κουμπί */
+@media (max-width: 520px) {
+  .cb-faq { padding-block: 1.4rem; }
+  .cb-faq h3 { font-size: 1.15rem; line-height: 1.35; padding-right: .9rem; }
+  .cb-faq .w-12 { width: 2.25rem; height: 2.25rem; }
+  .cb-faq .w-5 { width: 1rem; height: 1rem; }
+}
 """
