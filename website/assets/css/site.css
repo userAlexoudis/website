@@ -1186,10 +1186,10 @@ img { height: auto; }
 .cb-page-hero__h1 { font-size: clamp(1.85rem, 6.4vw, 3.6rem); }
 .cb-h2 { font-size: clamp(1.6rem, 4.6vw, 2.9rem); }
 
-/* Η μπάρα κορυφής στριμώχνεται σε πολύ στενές οθόνες */
-@media (max-width: 420px) {
-  .cb-topbar__item:not(.cb-topbar__item--tel) { display: none; }
-  .cb-topbar__in { justify-content: center; }
+/* Στο κινητό η μπάρα κορυφής φεύγει εντελώς: το τηλέφωνο είναι ήδη διαθέσιμο
+   από το αιωρούμενο κουμπί κλήσης και από το μενού. */
+@media (max-width: 767px) {
+  .cb-topbar { display: none; }
 }
 
 /* Το λογότυπο δεν πρέπει να σπρώχνει το burger εκτός οθόνης */
