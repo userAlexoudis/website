@@ -1,0 +1,14 @@
+# macOS / Google Drive
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+*.icloud
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Καταγραφή αιτημάτων (αν ποτέ επανέλθει server-side φόρμα)
+.aitimata.log
