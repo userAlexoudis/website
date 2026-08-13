@@ -41,7 +41,7 @@ def head(*, depth, title, description, canonical, ld_graph, og_type="website", n
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/site.css">
+<link rel="stylesheet" href="{r}assets/css/{ASSETS['css']}">
 <script type="application/ld+json">{graph}</script>
 </head>
 <body>"""
@@ -187,7 +187,7 @@ def footer(depth):
 <a class="cb-fab" href="tel:+30{PHONE}" aria-label="Καλέστε το ιατρείο στο {PHONE_P}">
 {icon('phone','w-5 h-5')}<span>Καλέστε μας</span></a>
 
-<script src="{r}assets/js/site.js" defer></script>
+<script src="{r}assets/js/{ASSETS['js']}" defer></script>
 </body>
 </html>"""
 

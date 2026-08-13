@@ -9,11 +9,13 @@ Options -Indexes
 
 <IfModule mod_expires.c>
   ExpiresActive On
+  # CSS/JS φέρουν αποτύπωμα περιεχομένου στο όνομα -> ασφαλές μακρύ cache
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType text/html "access plus 1 hour"
+  # Οι εικόνες ΔΕΝ έχουν αποτύπωμα: σύντομο cache ώστε να φαίνονται οι αλλαγές
+  ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
 <IfModule mod_headers.c>

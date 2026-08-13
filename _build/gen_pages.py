@@ -1196,6 +1196,23 @@ def not_found():
 
 # ==================================================================== BUILD
 def build():
+    import hashlib, shutil
+
+    # ---------------- στατικά αρχεία με αποτύπωμα περιεχομένου ----------------
+    css = (BASE / "_build" / "base.css").read_text(encoding="utf-8") + "\n" + NEW_CSS
+    js = (BASE / "_build" / "site.js").read_text(encoding="utf-8")
+    h = lambda s: hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
+    ASSETS["css"] = "site.%s.css" % h(css)
+    ASSETS["js"] = "site.%s.js" % h(js)
+
+    for sub, name, content in (("css", ASSETS["css"], css), ("js", ASSETS["js"], js)):
+        d = WEB / "assets" / sub
+        d.mkdir(parents=True, exist_ok=True)
+        for old in d.glob("site*.%s" % sub):        # καθαρισμός παλιών εκδόσεων
+            if old.name != name:
+                old.unlink()
+        (d / name).write_text(content, encoding="utf-8")
+
     pages = {
         "index.html": home(),
         "o-iatros.html": o_iatros(),
@@ -1231,17 +1248,13 @@ def build():
     for _extra in ("politiki-aporritou.html", "oroi-xrisis.html", "sitemap.xml",
                    "kardiologos-orestiada.html"):
         p404 = p404.replace('href="%s"' % _extra, 'href="/%s"' % _extra)
-    p404 = p404.replace('src="assets/js/site.js"', 'src="/assets/js/site.js"')
+    p404 = p404.replace('src="assets/js/', 'src="/assets/js/')
     pages["404.html"] = p404
 
     for slug, html in pages.items():
         p = WEB / slug
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(html, encoding="utf-8")
-
-    # ---------------- CSS
-    base_css = (BASE / "_build" / "base.css").read_text(encoding="utf-8")
-    (WEB / "assets/css/site.css").write_text(base_css + "\n" + NEW_CSS, encoding="utf-8")
 
     # ---------------- favicon
     (WEB / "assets/img/favicon.svg").write_text(
@@ -1285,11 +1298,13 @@ Options -Indexes
 
 <IfModule mod_expires.c>
   ExpiresActive On
+  # CSS/JS φέρουν αποτύπωμα περιεχομένου στο όνομα -> ασφαλές μακρύ cache
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType text/html "access plus 1 hour"
+  # Οι εικόνες ΔΕΝ έχουν αποτύπωμα: σύντομο cache ώστε να φαίνονται οι αλλαγές
+  ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -1307,6 +1322,7 @@ Options -Indexes
 </IfModule>
 """, encoding="utf-8")
 
+    print("assets:", ASSETS["css"], "|", ASSETS["js"])
     print("σελίδες:", len(pages))
     for s in sorted(pages):
         print("  ", s, len(pages[s]), "chars")
