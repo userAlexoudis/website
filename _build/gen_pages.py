@@ -61,8 +61,35 @@ HOME_FAQ = [
   "πρόσφατες αιματολογικές εξετάσεις και το βιβλιάριο υγείας σας.</p>"),
  ("Κάνετε κατ' οίκον επισκέψεις;",
   "<p>Ναι, <strong>Τετάρτη και Παρασκευή 17:00 – 20:00</strong>, στην Ορεστιάδα και την ευρύτερη περιοχή, "
-  f'με δυνατότητα υπερήχου επί τόπου. Καλέστε στο <a href="tel:+30{MOBILE}">{MOBILE_P}</a>.</p>'),
+ f'με δυνατότητα υπερήχου επί τόπου. Καλέστε στο <a href="tel:+30{MOBILE}">{MOBILE_P}</a>.</p>'),
 ]
+
+HOME_REVIEWS = [
+    ("Andonis Pehlivanidis", "3 μήνες πριν",
+     "Τηλεφώνησα το πρωί και έκλεισα ραντεβού για το απόγευμα. Καλός γιατρός και μου έφυγε ένα βάρος από πάνω μου. Σας ευχαριστώ"),
+    ("Maro Pap", "10 μήνες πριν",
+     "Πάρα πολύ καλός γιατρός, εξέτασε πολύ σχολαστικά για 1+ ώρα, με όλα τα αποτελέσματα των εξετάσεων έντυπα και ξεκάθαρα. 50€ για την επίσκεψη είναι πραγματικά λίγα για τις υπηρεσίες."),
+    ("Maria Tsepkeli", "8 μήνες πριν", ""),
+    ("Emil Vasilev", "1 χρόνο πριν", ""),
+    ("ΓΙΩΡΓΟΣ ΟΥΖΟΥΝΙΔΗΣ", "2 χρόνια πριν", ""),
+]
+
+
+def review_cards(reviews):
+    cards = []
+    for name, date, text in reviews:
+        body = f'<p class="cb-review__text">“{text}”</p>' if text else '<p class="cb-review__text cb-review__text--empty">Αξιολόγηση 5/5 στο Google.</p>'
+        cards.append(
+            '<article class="cb-review" data-reveal>'
+            '<div class="cb-review__top">'
+            f'<div><h3>{name}</h3><span>Κριτική Google · {date}</span></div>'
+            '<strong>5/5</strong>'
+            '</div>'
+            '<div class="cb-review__stars" aria-label="Αξιολόγηση 5 στα 5">★★★★★</div>'
+            f'{body}'
+            '</article>'
+        )
+    return '<div class="cb-reviews">' + "".join(cards) + "</div>"
 
 
 def home():
@@ -171,6 +198,17 @@ def home():
 </div>
 </section>"""
 
+    reviews = f"""<section class="cb-section" id="kritikes">
+<div class="container mx-auto px-6 md:px-12">
+<div style="max-width:56rem;margin-bottom:3rem" data-reveal>
+<span class="cb-eyebrow">Κριτικές</span>
+<h2 class="cb-h2">Τι λένε οι ασθενείς μας</h2>
+<p class="cb-lede">Ενδεικτικές αξιολογήσεις από ασθενείς που επισκέφθηκαν το καρδιολογικό ιατρείο.</p>
+</div>
+{review_cards(HOME_REVIEWS)}
+</div>
+</section>"""
+
     local = f"""<section class="cb-section cb-section--dark cb-section--marq">
 {marquee("ΟΡΕΣΤΙΑΔΑ", "1", "24%", dark=True)}
 <div class="container mx-auto px-6 md:px-12">
@@ -228,7 +266,7 @@ def home():
 </div>
 </section>"""
 
-    content = hero + trust + services + doctor + space + local + faq + form
+    content = hero + trust + services + doctor + space + reviews + local + faq + form
     ld = [clinic_ld(), website_ld(),
           {"@type": "WebPage", "@id": U("index.html") + "#page", "url": U("index.html"),
            "name": BRAND, "isPartOf": {"@id": SITE_URL + "/#website"},
