@@ -30,8 +30,8 @@ _build/           ← γεννήτρια σελίδων (δεν ανεβαίνε
 ## Τι πρέπει να γίνει πριν τη δημοσίευση
 
 1. **Domain.** Όλα τα canonical / og:url / sitemap δείχνουν στο
-   `https://www.kardiologos-orestiada.gr`. Είναι το παλιό domain του ιατρού και είναι
-   ιδανικό για SEO. **Αν κατοχυρωθεί άλλο**, αλλάξτε το `SITE_URL` στο
+   `https://kardiologos-orestiada.gr`. Το `www` κάνει 301 redirect στο apex domain, ώστε
+   να μη μοιράζεται το SEO σε δύο hosts. **Αν κατοχυρωθεί άλλο**, αλλάξτε το `SITE_URL` στο
    `_build/gen_common.py` και τρέξτε `python3 _build/gen_pages.py`.
 
 2. **Calendly** — υπάρχει έτοιμη θέση ενσωμάτωσης σε **δύο** σημεία:

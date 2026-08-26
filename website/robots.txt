@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.kardiologos-orestiada.gr/sitemap.xml
+Sitemap: https://kardiologos-orestiada.gr/sitemap.xml

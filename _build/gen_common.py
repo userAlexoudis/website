@@ -10,7 +10,7 @@ BASE = pathlib.Path(
 WEB = BASE / "website"
 
 # ------------------------------------------------------------------ ταυτότητα
-SITE_URL   = "https://www.kardiologos-orestiada.gr"
+SITE_URL   = "https://kardiologos-orestiada.gr"
 BRAND      = "Καρδιολογικό Ιατρείο Αλεξούδη Αποστόλου"
 DOCTOR     = "Απόστολος Αλεξούδης"
 DOCTOR_LN  = "Δρ. Απόστολος Αλεξούδης"
