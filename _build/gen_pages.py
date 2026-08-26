@@ -133,9 +133,9 @@ def home():
 <div class="container mx-auto px-6 md:px-12">
 <div class="cb-grid-2">
 <figure class="cb-figure" data-reveal>
-<img src="assets/img/iatros-exetasi.jpg" width="1400" height="788" loading="lazy" decoding="async"
- alt="Καρδιολόγος με στηθοσκόπιο εξετάζει ασθενή στο ιατρείο">
-<figcaption>Κάθε ραντεβού περιλαμβάνει λήψη ιστορικού, κλινική εξέταση και αναλυτική συζήτηση του θεραπευτικού πλάνου.</figcaption>
+<img src="assets/img/iatros-alexoudis.jpg" width="960" height="720" loading="lazy" decoding="async"
+ alt="Ο καρδιολόγος {DOCTOR} στο ιατρείο">
+<figcaption>Στο ιατρείο δίνεται χρόνος για πλήρες ιστορικό, κλινική εξέταση και αναλυτική συζήτηση του θεραπευτικού πλάνου.</figcaption>
 </figure>
 <div data-reveal>
 <span class="cb-eyebrow">Ο ιατρός</span>
@@ -146,6 +146,27 @@ def home():
 <ul class="cb-facts">{cv_html}</ul>
 <p style="margin-top:2rem"><a class="cb-btn cb-btn--ghost" href="o-iatros.html">ΠΛΗΡΕΣ ΒΙΟΓΡΑΦΙΚΟ<span class="cb-btn__arrow">&#8594;</span></a></p>
 </div>
+</div>
+</div>
+</section>"""
+
+    space = f"""<section class="cb-section cb-section--beige" id="o-xoros-mas">
+<div class="container mx-auto px-6 md:px-12">
+<div style="max-width:56rem;margin-bottom:3rem" data-reveal>
+<span class="cb-eyebrow">Ο χώρος μας</span>
+<h2 class="cb-h2">Το καρδιολογικό ιατρείο στην {CITY}</h2>
+<p class="cb-lede">Ένας οργανωμένος χώρος για καρδιολογική εκτίμηση, υπερηχοκαρδιογράφημα και παρακολούθηση ασθενών με άνεση και ηρεμία.</p>
+</div>
+<div class="cb-gallery cb-gallery--3">
+<figure class="cb-gallery__item cb-gallery__item--wide" data-reveal>
+<img src="assets/img/xoros-iatreio.jpg" width="1600" height="1064" loading="lazy" decoding="async" alt="Εξεταστήριο και γραφείο του καρδιολογικού ιατρείου">
+</figure>
+<figure class="cb-gallery__item" data-reveal>
+<img src="assets/img/xoros-triplex.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Εξοπλισμός υπερηχοκαρδιογραφήματος στο ιατρείο">
+</figure>
+<figure class="cb-gallery__item" data-reveal>
+<img src="assets/img/xoros-anamoni.jpg" width="870" height="651" loading="lazy" decoding="async" alt="Χώρος αναμονής του καρδιολογικού ιατρείου">
+</figure>
 </div>
 </div>
 </section>"""
@@ -199,7 +220,7 @@ def home():
 <span class="cb-eyebrow">Ραντεβού</span>
 <h2 class="cb-h2">Κλείστε το ραντεβού σας</h2>
 <p class="cb-lede">Το ταχύτερο είναι τηλεφωνικά στο <a href="tel:+30{PHONE}" style="color:var(--cb-blue)">{PHONE_P}</a>.
-Σύντομα θα μπορείτε να επιλέγετε ημέρα και ώρα και ηλεκτρονικά, μέσα από το ημερολόγιο του ιατρείου.</p>
+Μπορείτε να επιλέξετε ημέρα και ώρα ηλεκτρονικά, μέσα από το ημερολόγιο του ιατρείου.</p>
 <div style="margin-top:2.5rem">{contact_card(0)}</div>
 </div>
 <div data-reveal>{booking_embed()}</div>
@@ -207,7 +228,7 @@ def home():
 </div>
 </section>"""
 
-    content = hero + trust + services + doctor + local + faq + form
+    content = hero + trust + services + doctor + space + local + faq + form
     ld = [clinic_ld(), website_ld(),
           {"@type": "WebPage", "@id": U("index.html") + "#page", "url": U("index.html"),
            "name": BRAND, "isPartOf": {"@id": SITE_URL + "/#website"},
@@ -235,8 +256,8 @@ def o_iatros():
 <div class="cb-grid-2 cb-grid-2--aside">
 <div>
 <figure class="cb-figure" data-reveal style="margin-bottom:2.5rem">
-<img src="assets/img/iatros-exetasi.jpg" width="1400" height="788" loading="lazy" decoding="async"
- alt="Ο καρδιολόγος {DOCTOR} με στηθοσκόπιο κατά τη διάρκεια εξέτασης ασθενούς">
+<img src="assets/img/iatros-alexoudis.jpg" width="960" height="720" loading="lazy" decoding="async"
+ alt="Ο καρδιολόγος {DOCTOR} στο ιατρείο">
 </figure>
 <div class="cb-prose" data-reveal>
 <h2 class="cb-h2" style="margin-top:0">Η προσέγγιση</h2>

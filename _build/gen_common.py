@@ -260,39 +260,10 @@ def contact_card(depth):
 
 
 def booking_embed():
-    """Θέση ενσωμάτωσης του Calendly. Μέχρι να μπει, δείχνει έναν καθαρό
-    placeholder με τα τηλέφωνα ώστε η σελίδα να μη μοιάζει σπασμένη."""
+    """Ενσωματωμένο Calendly για online κράτηση ραντεβού."""
     return f"""<div class="cb-booking">
-<!-- ══════════════════════════════════════════════════════════════════════
-     CALENDLY · ΣΗΜΕΙΟ ΕΝΣΩΜΑΤΩΣΗΣ
-
-     Αντικαταστήστε ΟΛΟ το <div class="cb-booking__ph"> ... </div> παρακάτω
-     με το inline embed του Calendly:
-
-       <div class="calendly-inline-widget"
-            data-url="https://calendly.com/USERNAME/30min?hide_gdpr_banner=1&amp;primary_color=1b7fc4"
-            style="min-width:320px;height:720px"></div>
-       <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-
-     Πριν τη δημοσίευση:
-       • Ρυθμίστε στο Calendly διάρκεια ραντεβού 30 λεπτά.
-       • Περάστε το ωράριο: Δευ/Τρι/Πεμ 08:30-13:30 & 17:30-20:00,
-         Τετ/Παρ 08:30-13:30 (τα απογεύματα Τετ/Παρ είναι κατ' οίκον).
-       • Συνδέστε το ημερολόγιο {EMAIL} για να αποφεύγονται διπλοκρατήσεις.
-       • Το Calendly είναι εκτελών την επεξεργασία εκτός ΕΕ — αναφέρεται ήδη
-         στην Πολιτική Απορρήτου· μην αφαιρέσετε εκείνη την παράγραφο.
-     ══════════════════════════════════════════════════════════════════════ -->
-<div class="cb-booking__ph">
-{icon('calendar', 'cb-booking__ic')}
-<p class="cb-booking__t">Ηλεκτρονικό ημερολόγιο ραντεβού</p>
-<p class="cb-booking__d">Σε αυτό το σημείο θα ενσωματωθεί το σύστημα online κρατήσεων,
-ώστε να επιλέγετε μόνοι σας ημέρα και ώρα.</p>
-<p class="cb-booking__d cb-booking__d--em">Μέχρι τότε, κλείστε το ραντεβού σας τηλεφωνικά:</p>
-<div class="cb-booking__actions">
-<a class="cb-btn" href="tel:+30{PHONE}">{icon('phone','w-4 h-4')}<span>{PHONE_P}</span></a>
-<a class="cb-btn cb-btn--ghost" href="tel:+30{MOBILE}">{icon('phone','w-4 h-4')}<span>{MOBILE_P}</span></a>
-</div>
-</div>
+<div class="calendly-inline-widget" data-url="https://calendly.com/apocardio/30min" style="min-width:320px;height:700px;"></div>
+<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <p class="cb-booking__note">Το ραντεβού διαρκεί 30 λεπτά. Για επείγον περιστατικό (θωρακικός πόνος,
 δύσπνοια, λιποθυμία) καλέστε αμέσως <a href="tel:166">166</a> ή <a href="tel:112">112</a>.</p>
 </div>"""
