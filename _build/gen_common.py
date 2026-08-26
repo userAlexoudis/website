@@ -120,8 +120,8 @@ def clinic_ld():
         "name": BRAND,
         "alternateName": "Καρδιολόγος Ορεστιάδα – Απόστολος Αλεξούδης",
         "url": SITE_URL + "/",
-        "image": SITE_URL + "/assets/img/og-image.jpg",
-        "logo": SITE_URL + "/assets/img/og-image.jpg",
+        "image": SITE_URL + "/assets/img/og-alexoudis.jpg",
+        "logo": SITE_URL + "/assets/img/og-alexoudis.jpg",
         "description": ("Καρδιολογικό ιατρείο στην Ορεστιάδα Έβρου. Υπερηχοκαρδιογράφημα και triplex, "
                         "ηλεκτροκαρδιογράφημα και δοκιμασία κοπώσεως, Holter ρυθμού και πιέσεως, "
                         "προαθλητικός έλεγχος και κατ' οίκον επισκέψεις."),

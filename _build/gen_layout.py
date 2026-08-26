@@ -29,15 +29,15 @@ def head(*, depth, title, description, canonical, ld_graph, og_type="website", n
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE_URL}/assets/img/og-image.jpg">
+<meta property="og:image" content="{SITE_URL}/assets/img/og-alexoudis.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
-<meta name="twitter:image" content="{SITE_URL}/assets/img/og-image.jpg">
+<meta name="twitter:image" content="{SITE_URL}/assets/img/og-alexoudis.jpg">
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{r}assets/img/og-image.jpg">
+<link rel="apple-touch-icon" href="{r}assets/img/og-alexoudis.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
